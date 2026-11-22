@@ -1,0 +1,176 @@
+{
+  "target": {
+    "original": "example.com",
+    "canonical": "example.com",
+    "target_type": "domain"
+  },
+  "evidence": [
+    {
+      "evidence_id": "DNS-A-01",
+      "category": "dns",
+      "label": "A records for example.com",
+      "value": [
+        "93.184.216.34"
+      ],
+      "source": "Saved public DNS demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "observed",
+      "notes": "Reproducible fixture; use live mode for current data."
+    },
+    {
+      "evidence_id": "DNS-AAAA-01",
+      "category": "dns",
+      "label": "AAAA records for example.com",
+      "value": [
+        "2606:2800:220:1:248:1893:25c8:1946"
+      ],
+      "source": "Saved public DNS demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "observed",
+      "notes": "Reproducible fixture; use live mode for current data."
+    },
+    {
+      "evidence_id": "DNS-MX-01",
+      "category": "dns",
+      "label": "MX records for example.com",
+      "value": [],
+      "source": "Saved public DNS demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "no_answer",
+      "notes": ""
+    },
+    {
+      "evidence_id": "DNS-NS-01",
+      "category": "dns",
+      "label": "NS records for example.com",
+      "value": [
+        "a.iana-servers.net.",
+        "b.iana-servers.net."
+      ],
+      "source": "Saved public DNS demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "observed",
+      "notes": ""
+    },
+    {
+      "evidence_id": "DNS-CNAME-01",
+      "category": "dns",
+      "label": "CNAME records for example.com",
+      "value": [],
+      "source": "Saved public DNS demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "no_answer",
+      "notes": ""
+    },
+    {
+      "evidence_id": "DNS-CAA-01",
+      "category": "dns",
+      "label": "CAA records for example.com",
+      "value": [],
+      "source": "Saved public DNS demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "no_answer",
+      "notes": ""
+    },
+    {
+      "evidence_id": "DNS-TXT-01",
+      "category": "dns",
+      "label": "TXT records for example.com",
+      "value": [
+        "\"v=spf1 -all\""
+      ],
+      "source": "Saved public DNS demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "observed",
+      "notes": ""
+    },
+    {
+      "evidence_id": "DNS-DMARC-01",
+      "category": "dns",
+      "label": "TXT records for _dmarc.example.com",
+      "value": [
+        "\"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s\""
+      ],
+      "source": "Saved public DNS demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "observed",
+      "notes": ""
+    },
+    {
+      "evidence_id": "CT-01",
+      "category": "certificate_transparency",
+      "label": "Hostnames observed in Certificate Transparency",
+      "value": [
+        "example.com",
+        "www.example.com"
+      ],
+      "source": "Saved Certificate Transparency demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "observed",
+      "notes": "Historical certificate observations; current exposure is not proven."
+    },
+    {
+      "evidence_id": "RDAP-01",
+      "category": "registration",
+      "label": "RDAP registration summary",
+      "value": {
+        "handle": "2336799_DOMAIN_COM-VRSN",
+        "name": "EXAMPLE.COM",
+        "objectClassName": "domain",
+        "status": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "events": {
+          "registration": "1995-08-14T04:00:00Z",
+          "expiration": "2027-08-13T04:00:00Z"
+        },
+        "nameservers": [
+          "A.IANA-SERVERS.NET",
+          "B.IANA-SERVERS.NET"
+        ],
+        "entities": [],
+        "startAddress": null,
+        "endAddress": null,
+        "country": null,
+        "port43": "whois.iana.org"
+      },
+      "source": "Saved RDAP demonstration fixture",
+      "collected_at": "2026-11-20T10:00:00+00:00",
+      "status": "observed",
+      "notes": "Reproducible fixture; use live mode for current data."
+    }
+  ],
+  "collection_issues": [],
+  "findings": [
+    {
+      "finding_id": "INFO-001",
+      "title": "No rule-based security condition confirmed",
+      "observation": "The available evidence did not trigger the prototype's limited deterministic checks.",
+      "interpretation": "This does not establish that the target is secure; it only describes the coverage of this collection run.",
+      "severity": "informational",
+      "confidence": "high",
+      "evidence_ids": [
+        "DNS-A-01",
+        "DNS-AAAA-01",
+        "DNS-MX-01"
+      ],
+      "recommended_verification": "Review the evidence and perform additional testing only with authorization.",
+      "limitations": "The prototype does not scan ports, test vulnerabilities, or establish ownership of related assets."
+    }
+  ],
+  "executive_summary": "OSINT Copilot collected 10 evidence records for example.com and produced 1 evidence-linked finding(s). Findings describe observable public data and do not confirm exploitation or ownership.",
+  "overall_posture": "insufficient evidence",
+  "recommendations": [
+    "Review the evidence and perform additional testing only with authorization."
+  ],
+  "limitations": [
+    "This prototype uses public DNS, RDAP, and Certificate Transparency data only.",
+    "It does not scan ports, exploit systems, or prove that a hostname is currently active.",
+    "Public-source coverage and freshness vary; absence of evidence is not evidence of safety."
+  ],
+  "generated_at": "2026-11-22T13:17:00+00:00",
+  "analysis_mode": "deterministic evidence report",
+  "model": null
+}

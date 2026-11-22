@@ -1,0 +1,13 @@
+digraph Tasks {
+  graph [bgcolor="white", rankdir=TB, pad=0.25];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#24526A", fillcolor="#F3FAF8"];
+  edge [color="#2B7A78", penwidth=1.4];
+  Root [label="OSINT Copilot investigation", fillcolor="#DDF5EE"];
+  A [label="1. Validate scope"];
+  B [label="2. Collect public evidence"];
+  C [label="3. Normalize + correlate"];
+  D [label="4. Analyze + verify prompts"];
+  E [label="5. Present + export"];
+  Root -> {A B C D E};
+}
+

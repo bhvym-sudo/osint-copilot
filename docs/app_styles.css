@@ -1,0 +1,30 @@
+<style>
+  .stApp { background: radial-gradient(circle at 85% 5%, #12364a 0, #07131f 34%, #06101a 100%); }
+  .block-container { max-width: 1180px; padding-top: 2.5rem; padding-bottom: 4rem; }
+  .hero { padding: 2.2rem 0 1.4rem; border-bottom: 1px solid rgba(112, 226, 196, .2); margin-bottom: 1.5rem; }
+  .hero .eyebrow { color: #70e2c4; font-size: .72rem; letter-spacing: .22em; font-weight: 700; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .95; margin: .55rem 0 1rem; letter-spacing: -.055em; }
+  .hero h1 span { color: #70e2c4; }
+  .hero p { color: #a7becb; font-size: 1.08rem; max-width: 720px; }
+  .empty-state { margin: 4rem auto; padding: 3rem; max-width: 680px; text-align: center; border: 1px dashed rgba(112,226,196,.35); border-radius: 20px; background: rgba(16,36,54,.5); }
+  .empty-state .radar { color: #70e2c4; font-size: 4rem; }
+  .empty-state p { color: #9fb5c2; }
+  .finding-card { padding: 1.3rem 1.4rem 1.2rem; margin: 1rem 0 .25rem; border: 1px solid #234458; border-left: 4px solid #70e2c4; border-radius: 12px; background: linear-gradient(135deg, rgba(16,36,54,.95), rgba(9,25,38,.95)); box-shadow: 0 14px 35px rgba(0,0,0,.16); }
+  .finding-card.severity-medium { border-left-color: #ffbe5c; }
+  .finding-card.severity-high, .finding-card.severity-critical { border-left-color: #ff6b79; }
+  .finding-card.severity-low { border-left-color: #80bfff; }
+  .finding-top { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+  .finding-id { color: #87a6b7; font-family: monospace; font-size: .78rem; margin-right: auto; }
+  .finding-card h3 { margin: .7rem 0 1rem; }
+  .field-label { color: #70e2c4; font-size: .68rem; letter-spacing: .15em; font-weight: 700; margin-top: .8rem; }
+  .finding-card p { color: #d9e8ed; margin: .3rem 0; }
+  .evidence-line { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #254355; color: #9fb9c7; font: .78rem monospace; }
+  .badge { display: inline-block; border-radius: 99px; padding: .2rem .55rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: #1b3a4c; color: #cce0e8; }
+  .severity-medium { background: rgba(255,190,92,.13); color: #ffd28f; }
+  .severity-high, .severity-critical { background: rgba(255,107,121,.13); color: #ff9ea8; }
+  .severity-low { background: rgba(128,191,255,.13); color: #a9d3ff; }
+  .severity-informational { background: rgba(112,226,196,.12); color: #8debd2; }
+  [data-testid="stMetric"] { background: rgba(16,36,54,.72); border: 1px solid #1d4053; padding: 1rem; border-radius: 12px; }
+  .stButton > button, .stDownloadButton > button { border-radius: 9px; font-weight: 700; }
+</style>
+

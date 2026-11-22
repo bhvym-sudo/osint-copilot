@@ -1,0 +1,14 @@
+digraph PromptWorkflow {
+  graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.25, ranksep=0.38];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#24526A", fillcolor="#F3FAF8"];
+  edge [color="#2B7A78", penwidth=1.4, arrowsize=0.65];
+  E [label="Evidence JSON + rule findings"];
+  P1 [label="P1 Evidence Analyzer\nCandidate findings with evidence IDs", fillcolor="#DDF5EE"];
+  P2 [label="P2 Report Verifier\nReject unsupported claims", fillcolor="#DDF5EE"];
+  S [label="Strict JSON schema validation"];
+  UI [label="Executive brief + findings + evidence ledger"];
+  F [label="Safe deterministic fallback", fillcolor="#FFF4D6"];
+  E -> P1 -> P2 -> S -> UI;
+  E -> F -> UI [style=dashed];
+}
+

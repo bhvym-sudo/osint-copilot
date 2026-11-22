@@ -1,0 +1,10 @@
+digraph IOFlow {
+  graph [bgcolor="white", rankdir=LR, pad=0.25];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#24526A", fillcolor="#F3FAF8"];
+  edge [color="#2B7A78", penwidth=1.4];
+  I [label="INPUT\nBare domain or public IP"];
+  N [label="NORMALIZE\nTarget + timestamp + sources"];
+  O [label="OUTPUT\nPosture, findings, severity,\nconfidence, evidence IDs, limits"];
+  I -> N -> O;
+}
+

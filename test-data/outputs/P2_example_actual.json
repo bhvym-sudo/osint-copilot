@@ -1,0 +1,26 @@
+{
+  "executive_summary": "The available public-data snapshot describes example.com's DNS, registration, and certificate history. No verified security condition is demonstrated by the supplied evidence.",
+  "overall_posture": "informational observations",
+  "findings": [
+    {
+      "finding_id": "INFO-001",
+      "title": "Public infrastructure records were collected",
+      "observation": "The evidence records A and AAAA addresses, two authoritative nameservers, two certificate-history names, and an RDAP summary for example.com.",
+      "interpretation": "These records provide an asset overview but do not prove a vulnerability, active service, or compromise.",
+      "severity": "informational",
+      "confidence": "high",
+      "evidence_ids": ["DNS-A-01", "DNS-AAAA-01", "DNS-NS-01", "CT-01", "RDAP-01"],
+      "recommended_verification": "Refresh the public records in live mode and validate asset ownership before deeper authorized testing.",
+      "limitations": "The fixture is a saved snapshot and certificate observations may be historical."
+    }
+  ],
+  "recommendations": [
+    "Refresh public records before making operational decisions.",
+    "Validate ownership and scope before any active security testing."
+  ],
+  "limitations": [
+    "No port scanning, service probing, or vulnerability testing was performed.",
+    "Absence of a reported issue does not establish that the target is secure."
+  ]
+}
+

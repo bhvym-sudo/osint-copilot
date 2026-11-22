@@ -1,0 +1,22 @@
+{
+  "team_id": "PE-B13-29",
+  "team_name": "Vulkans",
+  "project_title": "OSINT Copilot: AI-Powered Threat Intelligence Researcher",
+  "batch": "REPLACE_BATCH",
+  "faculty_name": "REPLACE_FACULTY_NAME",
+  "prototype_link": "REPLACE_PUBLIC_PROTOTYPE_LINK",
+  "repository_link": "REPLACE_PUBLIC_REPOSITORY_LINK",
+  "reel_link": "REPLACE_PUBLIC_REEL_LINK",
+  "reel_seconds": 120,
+  "members": [
+    {
+      "name": "Bhavyam",
+      "enrollment": "S24CSEU1157",
+      "role": "Full-stack and prompt engineering",
+      "tasks": "Application, collectors, prompts, testing and documentation",
+      "evidence": "code/, prompts/, tests/, docs/",
+      "contribution": 100
+    }
+  ]
+}
+

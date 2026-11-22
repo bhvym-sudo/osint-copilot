@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "finding_id": "INFO-001",
+      "title": "Public infrastructure records were collected",
+      "observation": "The saved evidence contains A and AAAA addresses, two authoritative nameservers, certificate-history hostnames, and an RDAP registration summary for example.com.",
+      "interpretation": "The evidence provides an infrastructure overview but does not demonstrate a security vulnerability or current exposure.",
+      "severity": "informational",
+      "confidence": "high",
+      "evidence_ids": ["DNS-A-01", "DNS-AAAA-01", "DNS-NS-01", "CT-01", "RDAP-01"],
+      "recommended_verification": "Use live mode to refresh the records before relying on them for an authorized assessment.",
+      "limitations": "The saved fixture is a reproducible snapshot and Certificate Transparency observations can be historical."
+    }
+  ],
+  "coverage_note": "The evidence can describe public DNS, registration, and certificate-history data. It cannot establish service availability, ownership of related assets, exploitation, or compromise."
+}
+

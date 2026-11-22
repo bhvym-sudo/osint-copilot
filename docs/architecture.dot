@@ -1,0 +1,25 @@
+digraph Architecture {
+  graph [bgcolor="white", rankdir=LR, pad=0.3, nodesep=0.45, ranksep=0.7];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#24526A", fillcolor="#EAF7F3", margin="0.16,0.10"];
+  edge [color="#2B7A78", penwidth=1.5, arrowsize=0.7];
+  Input [label="Domain / IP\ninput"];
+  Validate [label="Validation +\nsafety boundary"];
+  DNS [label="DNS\ncollector"];
+  RDAP [label="RDAP\ncollector"];
+  CT [label="Certificate\nTransparency"];
+  Ledger [label="Normalized\nevidence ledger"];
+  Rules [label="Deterministic\nrisk rules"];
+  P1 [label="Prompt P1\nEvidence analysis", fillcolor="#DDF5EE"];
+  P2 [label="Prompt P2\nVerification", fillcolor="#DDF5EE"];
+  Report [label="Auditable report\nJSON / Markdown"];
+  Input -> Validate;
+  Validate -> {DNS RDAP CT};
+  {DNS RDAP CT} -> Ledger;
+  Ledger -> Rules;
+  Rules -> P1;
+  Ledger -> P1;
+  P1 -> P2;
+  Ledger -> P2;
+  P2 -> Report;
+}
+
