@@ -8,10 +8,12 @@ observation from interpretation and cites exact evidence IDs.
 
 - Domain, IPv4 and IPv6 validation with private/loopback/link-local blocking
 - Public DNS, RDAP and Certificate Transparency collection
+- Optional local `subfinder` passive subdomain discovery and `whois` registration lookup in live mode
 - Evidence normalization with source, timestamp and status
+- Concrete recon snapshot for DNS, mail, discovered names and registration data
 - Deterministic configuration checks
-- Two-stage OpenAI workflow with strict structured outputs
-- Safe deterministic fallback when the API is not configured
+- Two-stage prompt workflow through local Codex CLI or OpenAI API, with structured outputs
+- Safe deterministic fallback when the selected AI backend is unavailable
 - Findings, evidence-ledger, JSON export and Markdown export
 - Reproducible `example.com` demonstration fixture
 
@@ -23,18 +25,26 @@ vulnerabilities, or establish ownership of assets.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env
-# Add OPENAI_API_KEY to .env only if AI synthesis is required.
 .venv/bin/streamlit run streamlit_app.py
 ```
 
 Open the displayed local URL. Use `example.com` with **Reproducible demo** for a run that
 does not depend on external services.
 
-CLI demonstration:
+For richer live reports, install `subfinder` and `whois` on the host and make sure both are
+on `PATH`. The app uses `subfinder` in passive mode only. Missing tools or source failures
+are shown as collection issues; the rest of the report continues.
+
+For the default **Codex CLI (ChatGPT sign-in)** analysis method, install Codex CLI, run
+`codex login`, and select that method in the app. It runs both final prompts through
+`codex exec` using your signed-in ChatGPT account; no OpenAI API key is needed.
+ChatGPT usage limits still apply. The deterministic demo works without Codex.
+
+CLI demonstrations:
 
 ```bash
 .venv/bin/python code/cli.py example.com --demo --no-ai
+.venv/bin/python code/cli.py example.com --demo --backend codex
 ```
 
 ## Test
@@ -47,11 +57,16 @@ CLI demonstration:
 The second command writes the exact 15-row table used by the Milestone 2 report to
 `test-data/test_table.csv`.
 
-## OpenAI configuration
+## AI backend configuration
 
-The runtime uses the OpenAI Responses API. The default model is `gpt-6.2-sol`, configurable
-through `OPENAI_MODEL`. Codex was used as the development assistant; it is not presented as
-the runtime model. API keys stay in `.env` locally or Streamlit secrets when deployed.
+The local Codex backend invokes `codex exec` twice with the evidence and the final prompt
+templates. It uses a temporary working directory, a read-only sandbox, and structured JSON
+schemas. The app validates finding citations against collected evidence IDs. Codex receives
+the collected public evidence; it does not receive the API key from `.env`.
+
+The optional **OpenAI API key** method uses the Responses API and separate API credits.
+Create `.env` from `.env.example` and set `OPENAI_API_KEY` if you select it. `OPENAI_MODEL`
+defaults to `gpt-6.2-sol`. API keys stay in `.env` locally or Streamlit secrets when deployed.
 
 ## Repository map
 
@@ -66,9 +81,10 @@ streamlit_app.py  deployment entry point
 
 ## Deploy
 
-Deploy `streamlit_app.py` on a Streamlit-compatible host and set `OPENAI_API_KEY` and
-`OPENAI_MODEL` as private secrets. Test the public URL in an incognito window before
-submitting it. Never commit `.env` or `.streamlit/secrets.toml`.
+For hosted deployment, use the API method with `OPENAI_API_KEY` and `OPENAI_MODEL` as
+private secrets, or install and authenticate Codex CLI on the host. A local ChatGPT sign-in
+does not transfer to a hosted Streamlit app. Test the public URL in an incognito window
+before submitting it. Never commit `.env` or `.streamlit/secrets.toml`.
 
 ## Ethics and limitations
 

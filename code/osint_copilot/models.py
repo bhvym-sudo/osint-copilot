@@ -72,6 +72,7 @@ class AnalysisResult:
     overall_posture: str
     recommendations: list[str]
     limitations: list[str]
+    recon_snapshot: list[dict] = field(default_factory=list)
     generated_at: str = field(default_factory=utc_now)
     analysis_mode: str = "deterministic"
     model: str | None = None
@@ -86,6 +87,7 @@ class AnalysisResult:
             "overall_posture": self.overall_posture,
             "recommendations": self.recommendations,
             "limitations": self.limitations,
+            "recon_snapshot": self.recon_snapshot,
             "generated_at": self.generated_at,
             "analysis_mode": self.analysis_mode,
             "model": self.model,

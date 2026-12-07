@@ -2,8 +2,8 @@
   "team_id": "PE-B13-29",
   "team_name": "Vulkans",
   "project_title": "OSINT Copilot: AI-Powered Threat Intelligence Researcher",
-  "batch": "REPLACE_BATCH",
-  "faculty_name": "REPLACE_FACULTY_NAME",
+  "batch": "B14 to B25 group",
+  "faculty_name": "Indrajeet Gupta",
   "prototype_link": "REPLACE_PUBLIC_PROTOTYPE_LINK",
   "repository_link": "REPLACE_PUBLIC_REPOSITORY_LINK",
   "reel_link": "REPLACE_PUBLIC_REEL_LINK",
@@ -12,10 +12,42 @@
     {
       "name": "Bhavyam",
       "enrollment": "S24CSEU1157",
-      "role": "Full-stack and prompt engineering",
-      "tasks": "Application, collectors, prompts, testing and documentation",
-      "evidence": "code/, prompts/, tests/, docs/",
-      "contribution": 100
+      "role": "Project lead and system integration",
+      "tasks": "Architecture, module integration, safety controls and final verification",
+      "evidence": "code/osint_copilot/pipeline.py, code/osint_copilot/validation.py, README.md",
+      "contribution": 20
+    },
+    {
+      "name": "Navneet",
+      "enrollment": "S24CSEU1112",
+      "role": "Backend development",
+      "tasks": "Python OSINT collectors and backend integration",
+      "evidence": "code/osint_copilot/collectors.py, code/osint_copilot/models.py",
+      "contribution": 20
+    },
+    {
+      "name": "Vansh",
+      "enrollment": "S24CSEU1127",
+      "role": "Prompt engineering",
+      "tasks": "Prompt design, evaluation and iteration log",
+      "evidence": "prompts/v1/, prompts/v2/, prompts/v3/, prompts/final/, prompts/iteration_log.md",
+      "contribution": 20
+    },
+    {
+      "name": "Anirudh Singh",
+      "enrollment": "S24CSEU1152",
+      "role": "Frontend and deployment",
+      "tasks": "Frontend, report display and deployment preparation",
+      "evidence": "code/app.py, streamlit_app.py, docs/app_styles.css, docs/DEPLOYMENT.md",
+      "contribution": 20
+    },
+    {
+      "name": "Om Sharma",
+      "enrollment": "S24CSEU1125",
+      "role": "Testing and documentation",
+      "tasks": "Test table, technical report and reel production",
+      "evidence": "test-data/test_table.csv, tests/, docs/generated/, docs/REEL_SCRIPT_120_SECONDS.md",
+      "contribution": 20
     }
   ]
 }

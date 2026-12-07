@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import os
+import shutil
 from pathlib import Path
 
 import streamlit as st
@@ -76,7 +77,7 @@ def run() -> None:
     _render_header()
 
     with st.form("target-form", clear_on_submit=False):
-        left, middle, right = st.columns([5, 2, 2])
+        left, middle, right = st.columns([5, 3, 2])
         with left:
             target = st.text_input(
                 "Domain or public IP",
@@ -85,13 +86,23 @@ def run() -> None:
                 help="Enter a bare domain or public IP. URLs and private addresses are rejected.",
             )
         with middle:
-            use_ai = st.toggle("AI synthesis", value=bool(_secret("OPENAI_API_KEY")))
+            choices = ["Codex CLI (ChatGPT sign-in)", "OpenAI API key", "Deterministic only"]
+            ai_choice = st.selectbox(
+                "Analysis method", choices,
+                index=0 if shutil.which("codex") else (1 if _secret("OPENAI_API_KEY") else 2),
+                help="Codex CLI runs the two prompts with your local ChatGPT sign-in. API key uses separate API credits.",
+            )
+            ai_backend = {choices[0]: "codex", choices[1]: "api", choices[2]: "none"}[ai_choice]
         with right:
-            demo_mode = st.toggle("Reproducible demo", value=False)
+            demo_mode = st.toggle(
+                "Reproducible demo", value=False,
+                help="Use the saved example.com fixture instead of live public-source lookups.",
+            )
         submitted = st.form_submit_button("Analyze target", use_container_width=True, type="primary")
 
     st.caption(
-        "Public DNS, RDAP and Certificate Transparency only. No port scanning, exploitation, or vulnerability testing."
+        "Passive DNS, RDAP, Certificate Transparency, and optional subfinder/WHOIS. "
+        "No port scanning, exploitation, or vulnerability testing."
     )
 
     if submitted:
@@ -102,9 +113,10 @@ def run() -> None:
             try:
                 result = analyze_target(
                     target,
-                    use_ai=use_ai,
-                    api_key=_secret("OPENAI_API_KEY") or None,
-                    model=_secret("OPENAI_MODEL", "gpt-6.2-sol"),
+                    use_ai=ai_backend != "none",
+                    ai_backend=ai_backend,
+                    api_key=_secret("OPENAI_API_KEY") or None if ai_backend == "api" else None,
+                    model=_secret("OPENAI_MODEL", "gpt-6.2-sol") if ai_backend == "api" else None,
                     demo_mode=demo_mode,
                 )
             except TargetValidationError as exc:
@@ -119,6 +131,9 @@ def run() -> None:
             status.write(f"Generated {len(result.findings)} evidence-linked findings")
             status.update(label="Analysis complete", state="complete", expanded=False)
         st.session_state["last_result"] = result
+        if ai_backend != "none" and not result.analysis_mode.startswith("two-prompt AI workflow"):
+            ai_issue = next((issue.message for issue in result.collection_issues if issue.collector == "AI analysis"), None)
+            st.warning(ai_issue or "AI synthesis did not complete; the displayed report uses deterministic analysis.")
 
     result = st.session_state.get("last_result")
     if not result:
@@ -148,8 +163,20 @@ def run() -> None:
         + (f" · Model: {result.model}" if result.model else " · No model-generated claims")
     )
 
+    st.markdown("### Recon snapshot")
+    if result.recon_snapshot:
+        for item in result.recon_snapshot:
+            st.markdown(
+                f"**{html.escape(item['title'])}** · {html.escape(item['detail'])}  "
+                f"`{', '.join(item['evidence_ids'])}`"
+            )
+    else:
+        st.caption("No concrete records were returned. Review collection issues and try another run.")
+
     report_tab, evidence_tab, export_tab = st.tabs(["Findings", "Evidence ledger", "Export"])
     with report_tab:
+        if not result.findings:
+            st.info("No cited finding could be produced from the available records. Review collection issues and try again.")
         for finding in result.findings:
             _render_finding(finding)
         st.markdown("#### Recommended next steps")

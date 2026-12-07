@@ -2,7 +2,7 @@
 
 **Target:** example.com
 **Target type:** domain
-**Generated:** 2026-11-22T13:17:00+00:00
+**Generated:** 2026-11-22T13:55:50+00:00
 **Analysis mode:** deterministic evidence report
 **Overall posture:** insufficient evidence
 

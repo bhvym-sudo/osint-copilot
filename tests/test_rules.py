@@ -38,3 +38,27 @@ def test_no_trigger_returns_explicit_coverage_finding() -> None:
     assert len(findings) == 1
     assert findings[0].finding_id == "INFO-001"
 
+
+def test_monitoring_only_dmarc_is_flagged_without_claiming_spoofing() -> None:
+    target = Target("example.com", "example.com", "domain")
+    findings = apply_rules(target, [
+        evidence("DNS-MX-01", ["10 mail.example.com"]),
+        evidence("DNS-DMARC-01", ['"v=DMARC1; p=none"']),
+        evidence("DNS-TXT-01", ['"v=spf1 -all"']),
+    ])
+    finding = next(item for item in findings if item.finding_id == "MAIL-003")
+    assert finding.evidence_ids == ["DNS-MX-01", "DNS-DMARC-01"]
+    assert "does not prove spoofing" in finding.interpretation
+
+
+def test_subfinder_environment_name_cites_subfinder() -> None:
+    target = Target("example.com", "example.com", "domain")
+    findings = apply_rules(target, [evidence("SUBFINDER-01", ["test.example.com"])])
+    assert findings[0].finding_id == "ASSET-001"
+    assert findings[0].evidence_ids == ["SUBFINDER-01"]
+
+
+def test_failed_collection_does_not_produce_a_fake_finding() -> None:
+    target = Target("example.com", "example.com", "domain")
+    assert apply_rules(target, [evidence("DNS-A-01", [], "collector_error")]) == []
+

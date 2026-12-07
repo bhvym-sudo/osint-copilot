@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import concurrent.futures
 import json
+import shutil
+import subprocess
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -201,11 +203,85 @@ def collect_certificate_transparency(target: Target) -> CollectorOutput:
     return output
 
 
+def collect_subfinder(target: Target) -> CollectorOutput:
+    """Read passive subdomain results from the optional local subfinder binary."""
+    output = CollectorOutput()
+    if target.target_type != "domain":
+        return output
+    binary = shutil.which("subfinder")
+    if not binary:
+        output.issues.append(CollectionIssue("subfinder", "Binary not installed; passive subdomain coverage skipped."))
+        return output
+    try:
+        completed = subprocess.run(
+            [binary, "-d", target.canonical, "-silent", "-duc", "-max-time", "1", "-timeout", "10", "-rl", "2"],
+            capture_output=True,
+            text=True,
+            timeout=50,
+            check=False,
+        )
+        if completed.returncode:
+            raise RuntimeError(_safe_text(completed.stderr, 240) or f"exit status {completed.returncode}")
+        suffix = "." + target.canonical
+        names = sorted({
+            line.strip().lower().rstrip(".")
+            for line in completed.stdout.splitlines()
+            if line.strip().lower().rstrip(".").endswith(suffix)
+        })
+        output.evidence.append(Evidence(
+            "SUBFINDER-01", "passive_subdomains", "Subdomains reported by passive sources",
+            names[:200], "subfinder (passive sources)",
+            status="observed" if names else "no_answer",
+            notes="Passive-source names may be stale or third-party; no service was probed."
+                  + (" Results capped at 200 names." if len(names) > 200 else ""),
+        ))
+    except (OSError, subprocess.TimeoutExpired, RuntimeError) as exc:
+        output.issues.append(CollectionIssue("subfinder", _safe_text(exc, 300)))
+    return output
+
+
+def collect_whois(target: Target) -> CollectorOutput:
+    """Extract a few registration fields from the optional local whois client."""
+    output = CollectorOutput()
+    binary = shutil.which("whois")
+    if not binary:
+        output.issues.append(CollectionIssue("whois", "Binary not installed; WHOIS coverage skipped."))
+        return output
+    try:
+        completed = subprocess.run(
+            [binary, target.canonical], capture_output=True, text=True, timeout=15, check=False
+        )
+        if completed.returncode:
+            raise RuntimeError(_safe_text(completed.stderr, 240) or f"exit status {completed.returncode}")
+        wanted = {
+            "registrar", "creation date", "created", "registry expiry date", "expiration date",
+            "expiry date", "name server", "nserver", "domain status", "status", "netname",
+            "org", "organization", "country", "abuse contact email",
+        }
+        fields: dict[str, list[str]] = {}
+        for line in completed.stdout.splitlines():
+            if ":" not in line or line.lstrip().startswith(("%", "#")):
+                continue
+            key, value = line.split(":", 1)
+            key = key.strip().lower()
+            value = _safe_text(value, 200)
+            if key in wanted and value and len(fields.get(key, [])) < 8:
+                fields.setdefault(key, []).append(value)
+        output.evidence.append(Evidence(
+            "WHOIS-01", "registration", "Selected WHOIS registration fields", fields,
+            "Local whois client", status="observed" if fields else "no_answer",
+            notes="WHOIS formats vary by registry; cross-check material dates and ownership with RDAP.",
+        ))
+    except (OSError, subprocess.TimeoutExpired, RuntimeError) as exc:
+        output.issues.append(CollectionIssue("whois", _safe_text(exc, 300)))
+    return output
+
+
 def collect_all(target: Target) -> CollectorOutput:
     combined = CollectorOutput()
-    collectors: list[Callable[[Target], CollectorOutput]] = [collect_dns, collect_rdap]
+    collectors: list[Callable[[Target], CollectorOutput]] = [collect_dns, collect_rdap, collect_whois]
     if target.target_type == "domain":
-        collectors.append(collect_certificate_transparency)
+        collectors.extend([collect_certificate_transparency, collect_subfinder])
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(collectors)) as executor:
         futures = [executor.submit(collector, target) for collector in collectors]

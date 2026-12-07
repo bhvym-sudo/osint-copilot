@@ -23,9 +23,16 @@ def result_to_markdown(result: AnalysisResult) -> str:
         "",
         result.executive_summary,
         "",
-        "## Findings",
+        "## Recon snapshot",
         "",
     ]
+    for item in result.recon_snapshot:
+        lines.append(f"- **{item['title']}:** {item['detail']} [{', '.join(item['evidence_ids'])}]")
+    lines.extend([
+        "",
+        "## Findings",
+        "",
+    ])
     for finding in result.findings:
         lines.extend(
             [

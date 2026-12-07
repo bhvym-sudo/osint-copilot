@@ -18,7 +18,17 @@
   4. Report interface
   5. Export
 
-- Q22: `S24CSEU1157 – Bhavyam – Full-stack development, OSINT integration, prompt engineering, testing and documentation`
+- Q22, one line per member:
+
+  `S24CSEU1157 – Bhavyam – Project architecture, module integration, safety controls and final verification`
+
+  `S24CSEU1112 – Navneet – Python OSINT collectors and backend integration`
+
+  `S24CSEU1127 – Vansh – Prompt design, evaluation and iteration log`
+
+  `S24CSEU1152 – Anirudh Singh – Frontend, report display and deployment`
+
+  `S24CSEU1125 – Om Sharma – Test table, technical report and reel production`
 - Q23 evaluator note:
 
   `The prototype performs non-intrusive public-data collection only. Suggested reproducible test: example.com with Reproducible demo enabled. External sources can rate-limit; the app falls back safely and labels collection issues.`
@@ -33,7 +43,7 @@
 
 ## Must be completed before upload
 
-1. Replace Team ID, batch, faculty name and the three public links in `docs/project_info.json`.
+1. Replace the three public links in `docs/project_info.json`.
 2. Add the deployment API key as a private hosting secret; never commit it.
 3. Run a live AI-synthesis test and update the prompt iteration results if necessary.
 4. Regenerate PDFs with `.venv/bin/python docs/generate_submission.py`.
